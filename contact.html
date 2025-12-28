@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact ZCUBIC ENGINEERING PVT LTD for engineering solutions and services in Swabi, Pakistan.">
+    <title>ZCUBIC ENGINEERING PVT LTD - Contact</title>
+    <style>
+        /* Modern Color Scheme */
+        :root {
+            --primary-dark: #1a2b3d;
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --text: #333333;
+        }
+
+        /* Smooth Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #f0f4f8, #e6f0f7, #f0f7fa, #e6f0f7);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), #2ecc71);
+        }
+
+        header img {
+            max-width: 150px;
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+
+        header img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--secondary);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: var(--white);
+            margin: 0 1.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .contact-section {
+            background: rgba(255,255,255,0.9);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        h1, h2 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #2ecc71);
+            border-radius: 3px;
+        }
+
+        /* Contact Info Styles */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: rgba(235, 248, 255, 0.6);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .contact-card:hover {
+            transform: translateX(5px);
+            background: rgba(235, 248, 255, 0.9);
+        }
+
+        .contact-card:nth-child(1) { animation-delay: 0.2s; }
+        .contact-card:nth-child(2) { animation-delay: 0.3s; }
+        .contact-card:nth-child(3) { animation-delay: 0.4s; }
+        .contact-card:nth-child(4) { animation-delay: 0.5s; }
+        .contact-card:nth-child(5) { animation-delay: 0.6s; }
+
+        .contact-card strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .linkedin-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .linkedin-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .linkedin-link:hover::after {
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav a {
+                display: block;
+                margin: 0.8rem 0;
+                text-align: center;
+            }
+            
+            header img {
+                max-width: 120px;
+            }
+            
+            .contact-section {
+                padding: 1.8rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            body {
+                animation: none;
+                background: var(--light);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="Zcubic Logo.jpeg" alt="ZCUBIC ENGINEERING PVT LTD Logo" width="150" height="auto">
+        <h1>ZCUBIC ENGINEERING PVT LTD</h1>
+        <p>Incorporation No. 0289839 | Swabi & Islamabad, Pakistan</p>
+    </header>
+    
+   <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="scholarship.html">Scholarship</a>
+</nav>
+    
+    <main>
+        <div class="container">
+            <section class="contact-section">
+                <h2>Contact Us</h2>
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <strong>Location 1</strong>
+                        Shop No 5, Saleem Khan Market, Aman Chowk, Swabi, Pakistan
+                    </div>
+                    <div class="contact-card">
+                        <strong>Location 2</strong>
+                        Office no.17 Block B, Phase 1 Jinnah Garden Islamabad, Islamabad, Pakistan
+                    </div>
+                    <div class="contact-card">
+                        <strong>Phone</strong>
+                        +92 348 3142355
+                    </div>
+                    <div class="contact-card">
+                        <strong>Email</strong>
+                        zcubic45@gmail.com
+                    </div>
+                    <div class="contact-card">
+                        <strong>Follow Us</strong>
+                        <a href="https://www.linkedin.com/company/zcubic-engineering-pvt-ltd/?viewAsMember=true" class="linkedin-link" target="_blank">LinkedIn</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 ZCUBIC ENGINEERING PVT LTD. All rights reserved.</p>
+    </footer>
+</body>
+</html>

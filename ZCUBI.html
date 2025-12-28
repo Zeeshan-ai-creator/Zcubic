@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ZCUBIC ENGINEERING PVT LTD - Wholesale and retail trade, repair services, and engineering solutions in Swabi, Pakistan.">
+    <title>ZCUBIC ENGINEERING PVT LTD - Home</title>
+    <style>
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.6; 
+            color: #333; 
+            background: linear-gradient(-45deg, #f5f7fa, #e4e8ed, #f0f4f8, #e6ebf0);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            min-height: 100vh;
+        }
+        
+        header { 
+            background: linear-gradient(135deg, #2c3e50 0%, #1a2b3d 100%); 
+            color: #fff; 
+            text-align: center; 
+            padding: 2.5rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+        }
+        
+        header img { 
+            max-width: 150px; 
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+        
+        header img:hover {
+            transform: scale(1.05);
+        }
+        
+        nav { 
+            background: #34495e; 
+            padding: 1rem; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        nav a { 
+            color: #fff; 
+            margin: 0 1.5rem; 
+            text-decoration: none; 
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #3498db;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover { 
+            color: #3498db; 
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 2rem auto; 
+            padding: 0 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        section { 
+            padding: 2.5rem; 
+            background: rgba(255,255,255,0.9);
+            border-radius: 8px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        h1, h2 { 
+            color: #2c3e50; 
+            margin-top: 0;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 3px;
+        }
+        
+        .cta-button { 
+            display: inline-block; 
+            padding: 0.8rem 1.8rem; 
+            background: linear-gradient(135deg, #3498db 0%, #2e86de 100%); 
+            color: #fff; 
+            text-decoration: none; 
+            border-radius: 6px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .cta-button:hover { 
+            background: linear-gradient(135deg, #2980b9 0%, #2472c4 100%);
+            box-shadow: 0 6px 12px rgba(41, 128, 185, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        footer { 
+            background: linear-gradient(135deg, #2c3e50 0%, #1a2b3d 100%); 
+            color: #fff; 
+            text-align: center; 
+            padding: 1.5rem; 
+            width: 100%;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) { 
+            nav a { 
+                display: block; 
+                margin: 0.8rem 0; 
+                text-align: center;
+            } 
+            header img { 
+                max-width: 120px; 
+            }
+            section {
+                padding: 1.8rem;
+            }
+            body {
+                animation: none;
+                background: #f5f7fa;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="Zcubic Logo.jpeg" alt="ZCUBIC ENGINEERING PVT LTD Logo" width="150" height="auto">
+        <h1>ZCUBIC ENGINEERING PVT LTD</h1>
+        <p>Incorporation No. 0289839 | Swabi & Islamabad, Pakistan</p>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="container">
+        <section>
+            <h2>Welcome to ZCUBIC ENGINEERING PVT LTD</h2>
+            <p>We are a leading provider of wholesale and retail trade, repair services, and innovative engineering solutions in Swabi, Pakistan. Explore how we can meet your needs with top-quality products and services.</p>
+            <a href="contact.html" class="cta-button">Get in Touch</a>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2025 ZCUBIC ENGINEERING PVT LTD. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZCUBIC - Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4895ef;
+            --text-color: #2b2d42;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --error-color: #ef233c;
+            --success-color: #4cc9f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.1) 0%, rgba(255, 255, 255, 1) 90%);
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInDown 0.8s both;
+        }
+        
+        .login-link {
+            text-align: right;
+            margin-bottom: 25px;
+            animation: fadeIn 0.8s 0.2s both;
+        }
+        
+        .login-link a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .login-link a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        .login-link a:hover::after {
+            width: 100%;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            font-weight: 700;
+            animation: fadeIn 0.8s 0.3s both;
+        }
+        
+        .subtitle {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+            font-size: 15px;
+            animation: fadeIn 0.8s 0.4s both;
+        }
+        
+        /* New user type selector styles */
+        .user-type-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            animation: fadeIn 0.8s 0.5s both;
+        }
+        
+        .user-type-btn {
+            padding: 12px 25px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            background-color: white;
+            font-weight: 600;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 150px;
+            text-align: center;
+        }
+        
+        .user-type-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .user-type-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            animation: fadeIn 0.8s both;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: var(--light-gray);
+        }
+        
+        input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(72, 149, 239, 0.2);
+            outline: none;
+            background-color: white;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark-gray);
+            cursor: pointer;
+        }
+        
+        .show-password {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .show-password input {
+            margin-right: 10px;
+            accent-color: var(--primary-color);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        
+        .show-password label {
+            margin-bottom: 0;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .captcha {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--light-gray);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px solid var(--medium-gray);
+            animation: fadeIn 0.8s 0.6s both;
+        }
+        
+        .captcha img {
+            border-radius: 4px;
+        }
+        
+        .terms {
+            font-size: 13px;
+            color: var(--dark-gray);
+            margin-bottom: 25px;
+            line-height: 1.5;
+            animation: fadeIn 0.8s 0.7s both;
+        }
+        
+        .terms a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .terms a:hover {
+            text-decoration: underline;
+        }
+        
+        .divider {
+            border-top: 1px solid var(--medium-gray);
+            margin: 25px 0;
+            position: relative;
+            animation: fadeIn 0.8s 0.8s both;
+        }
+        
+        .divider::before {
+            content: 'or';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            padding: 0 10px;
+            color: var(--dark-gray);
+            font-size: 13px;
+        }
+        
+        .register-btn {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+            animation: fadeInUp 0.8s 0.9s both;
+        }
+        
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+        
+        .register-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-prompt {
+            text-align: center;
+            color: var(--dark-gray);
+            font-size: 14px;
+            animation: fadeIn 0.8s 1s both;
+        }
+        
+        .login-prompt a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .login-prompt a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Password strength indicator */
+        .password-strength {
+            height: 4px;
+            background-color: var(--medium-gray);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .strength-meter {
+            height: 100%;
+            width: 0;
+            background-color: var(--error-color);
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+        
+        /* Form validation styles */
+        .error-message {
+            color: var(--error-color);
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            animation: shake 0.5s ease;
+        }
+        
+        .error input {
+            border-color: var(--error-color);
+        }
+        
+        .success input {
+            border-color: var(--success-color);
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container animate__animated animate__fadeIn">
+        <div class="logo animate__animated animate__fadeInDown">ZCUBIC</div>
+        
+        <h2 class="animate__animated animate__fadeIn">Register As</h2>
+        <p class="subtitle animate__animated animate__fadeIn">Build profile and start your journey</p>
+        
+        <!-- Added user type selector -->
+        <div class="user-type-selector">
+            <div class="user-type-btn active" data-type="student">Student</div>
+            <div class="user-type-btn" data-type="customer">Customer</div>
+        </div>
+        
+        <form id="registrationForm">
+            <div class="form-row">
+                <div class="form-group animate__animated animate__fadeInLeft">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" placeholder="First Name" required>
+                    <div class="error-message">First name is required</div>
+                </div>
+                <div class="form-group animate__animated animate__fadeInRight">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" placeholder="Last Name" required>
+                    <div class="error-message">Last name is required</div>
+                </div>
+            </div>
+            
+            <div class="form-group animate__animated animate__fadeInUp">
+                <label for="mobile">Mobile Contact</label>
+                <input type="tel" id="mobile" placeholder="Mobile Contact" required>
+                <div class="error-message">Valid mobile number is required</div>
+            </div>
+            
+            <div class="form-group animate__animated animate__fadeInUp">
+                <label for="email">Work Email</label>
+                <input type="email" id="email" placeholder="Work Email" required>
+                <div class="error-message">Valid email is required</div>
+            </div>
+            
+            <div class="form-group animate__animated animate__fadeInUp">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" placeholder="Password" required>
+                    <i class="fas fa-eye" id="togglePassword"></i>
+                </div>
+                <div class="password-strength">
+                    <div class="strength-meter" id="strengthMeter"></div>
+                </div>
+                <div class="error-message" id="passwordError">Password must be at least 8 characters</div>
+                
+                <div class="show-password">
+                    <input type="checkbox" id="showPassword">
+                    <label for="showPassword">Show password</label>
+                </div>
+            </div>
+            
+            <p class="terms animate__animated animate__fadeIn">
+                By signing up you agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Use</a>.
+            </p>
+            
+            <button type="submit" class="register-btn animate__animated animate__fadeInUp">
+                GET FREE ACCESS
+            </button>
+            
+            <div class="divider animate__animated animate__fadeIn"></div>
+            
+            <p class="login-prompt animate__animated animate__fadeIn">
+                Already have an account? <a href="#">Login</a>
+            </p>
+        </form>
+    </div>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // User type selection
+            const userTypeBtns = document.querySelectorAll('.user-type-btn');
+            userTypeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    userTypeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // You can add logic here to show different form fields based on selection
+                    const userType = this.getAttribute('data-type');
+                    console.log('Selected user type:', userType);
+                    // Example: You could show/hide different form fields based on user type
+                });
+            });
+            
+            // Password visibility toggle
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordField = document.getElementById('password');
+            
+            togglePassword.addEventListener('click', function() {
+                const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordField.setAttribute('type', type);
+                this.classList.toggle('fa-eye-slash');
+            });
+            
+            // Show password checkbox
+            document.getElementById('showPassword').addEventListener('change', function() {
+                const type = this.checked ? 'text' : 'password';
+                passwordField.setAttribute('type', type);
+                togglePassword.classList.toggle('fa-eye-slash', this.checked);
+            });
+            
+            // Password strength meter
+            passwordField.addEventListener('input', function() {
+                const strengthMeter = document.getElementById('strengthMeter');
+                const password = this.value;
+                let strength = 0;
+                
+                // Check password length
+                if (password.length >= 8) strength += 1;
+                if (password.length >= 12) strength += 1;
+                
+                // Check for mixed case
+                if (password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/)) strength += 1;
+                
+                // Check for numbers
+                if (password.match(/([0-9])/)) strength += 1;
+                
+                // Check for special chars
+                if (password.match(/([!,%,&,@,#,$,^,*,?,_,~])/)) strength += 1;
+                
+                // Update strength meter
+                const width = strength * 20;
+                let color = '#ef233c'; // red
+                
+                if (strength > 2) color = '#f8961e'; // orange
+                if (strength > 3) color = '#43aa8b'; // green
+                if (strength > 4) color = '#4cc9f0'; // blue
+                
+                strengthMeter.style.width = `${width}%`;
+                strengthMeter.style.backgroundColor = color;
+            });
+            
+            // Form validation
+            const form = document.getElementById('registrationForm');
+            const inputs = form.querySelectorAll('input[required]');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', validateInput);
+                input.addEventListener('input', clearError);
+            });
+            
+            function validateInput(e) {
+                const input = e.target;
+                const errorMessage = input.nextElementSibling;
+                
+                if (input.type === 'email' && !input.value.includes('@')) {
+                    showError(input, errorMessage, 'Please enter a valid email');
+                } else if (input.type === 'tel' && !/^\d+$/.test(input.value)) {
+                    showError(input, errorMessage, 'Please enter a valid phone number');
+                } else if (input.value.trim() === '') {
+                    showError(input, errorMessage, 'This field is required');
+                } else if (input.id === 'password' && input.value.length < 8) {
+                    showError(input, document.getElementById('passwordError'), 'Password must be at least 8 characters');
+                } else {
+                    clearError(input);
+                }
+            }
+            
+            function showError(input, errorElement, message) {
+                input.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+            
+            function clearError(e) {
+                const input = e.target ? e.target : e;
+                input.classList.remove('error');
+                const errorMessage = input.id === 'password' 
+                    ? document.getElementById('passwordError')
+                    : input.nextElementSibling;
+                errorMessage.style.display = 'none';
+            }
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                inputs.forEach(input => {
+                    if (input.value.trim() === '') {
+                        const errorMessage = input.nextElementSibling;
+                        showError(input, errorMessage, 'This field is required');
+                        isValid = false;
+                    }
+                });
+                
+                // Get selected user type
+                const selectedUserType = document.querySelector('.user-type-btn.active').getAttribute('data-type');
+                console.log('Registering as:', selectedUserType);
+                
+                if (isValid) {
+                    // Simulate form submission
+                    this.classList.add('animate__animated', 'animate__fadeOut');
+                    setTimeout(() => {
+                        alert(`Registration successful as ${selectedUserType}! Redirecting...`);
+                        // In a real app, you would submit the form here
+                        // form.submit();
+                    }, 500);
+                } else {
+                    // Shake form to indicate errors
+                    this.classList.add('animate__animated', 'animate__shakeX');
+                    setTimeout(() => {
+                        this.classList.remove('animate__shakeX');
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
